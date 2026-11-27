@@ -5,7 +5,6 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.minecraft.client.option.CloudRenderMode;
 import net.minecraft.client.option.GameOptions;
 import net.minecraft.client.option.GraphicsMode;
-import net.minecraft.client.option.ParticlesMode;
 
 public class PocketBoost implements ClientModInitializer {
     @Override
@@ -14,7 +13,9 @@ public class PocketBoost implements ClientModInitializer {
             GameOptions o = client.options;
             o.getViewDistance().setValue(6);
             o.getSimulationDistance().setValue(5);
-            o.getParticles().setValue(ParticlesMode.MINIMAL);
+            var particles = o.getParticles();
+            var modes = particles.getValue().getDeclaringClass().getEnumConstants();
+            particles.setValue(modes[modes.length - 1]); // MINIMAL (last)
             o.getGraphicsMode().setValue(GraphicsMode.FAST);
             o.getCloudRenderMode().setValue(CloudRenderMode.OFF);
             o.getEntityShadows().setValue(false);
