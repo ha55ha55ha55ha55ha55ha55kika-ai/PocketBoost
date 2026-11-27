@@ -23,7 +23,7 @@ public class EntityCullMixin {
         double dx = entity.getX() - x;
         double dy = entity.getY() - y;
         double dz = entity.getZ() - z;
-        if (dx * dx + dy * dy + dz * dz > 1024.0) { // 32 blocks
+        if (dx * dx + dy * dy + dz * dz > 400.0) { // 20 blocks
             cir.setReturnValue(false);
         }
     }

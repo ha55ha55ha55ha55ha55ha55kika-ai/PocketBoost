@@ -3,6 +3,6 @@
   "minVersion": "0.8",
   "package": "com.pocketboost.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["EntityCullMixin"],
-  "injectors": { "defaultRequire": 1 }
+  "client": ["EntityCullMixin", "DisplayTickMixin", "LightmapThrottleMixin", "FarEntityTickMixin"],
+  "injectors": { "defaultRequire": 0 }
 }

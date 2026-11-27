@@ -11,8 +11,8 @@ public class PocketBoost implements ClientModInitializer {
     public void onInitializeClient() {
         ClientLifecycleEvents.CLIENT_STARTED.register(client -> {
             GameOptions o = client.options;
-            o.getViewDistance().setValue(6);
-            o.getSimulationDistance().setValue(5);
+            o.getViewDistance().setValue(4);
+            o.getSimulationDistance().setValue(4);
             var particles = o.getParticles();
             var modes = particles.getValue().getDeclaringClass().getEnumConstants();
             particles.setValue(modes[modes.length - 1]); // MINIMAL (last)
@@ -22,6 +22,8 @@ public class PocketBoost implements ClientModInitializer {
             o.getBiomeBlendRadius().setValue(0);
             o.getAo().setValue(false);
             o.getEntityDistanceScaling().setValue(0.5);
+            o.getEnableVsync().setValue(false);
+            o.getMipmapLevels().setValue(0);
             o.write();
         });
     }
